@@ -1,0 +1,38 @@
+name: Release
+
+# Publishes the APK that is already signed and kept on the downloads branch.
+# The signing key is never here: this only checks the file and creates the release page.
+# For a new version, change the values under env and .github/release-notes.md.
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml, .github/release-notes.md]
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v1.0.0
+      TITLE: Poeira 82 1.0.0
+      APK: poeira-82.apk
+      SHA256: 9dbeab9653a7bd9b4677292d7965fa132d9c8e237133f7c5442ba446cc18e8f2
+      SOURCE: a796c64f6f0c9e01a77a5a821c23599dd12a1d00 # the commit the APK was built from
+      DOWNLOADS: 3dd21f4358793c3cabaeed729ddbef6995677e90 # the downloads branch commit that holds it
+    steps:
+      - run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG is already published"; exit 0; fi
+          raw="https://raw.githubusercontent.com/$GH_REPO"
+          curl -fsSL --retry 3 -o "$APK" "$raw/$DOWNLOADS/$APK"
+          curl -fsSL --retry 3 -o notes.md "$raw/$GITHUB_SHA/.github/release-notes.md"
+          echo "$SHA256  $APK" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          gh release create "$TAG" "$APK" SHA256SUMS.txt --target "$SOURCE" --title "$TITLE" --notes-file notes.md --latest
