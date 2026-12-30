@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b120c">
+<title>Poeira 82 — Correio do Sertão</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="palco">
+  <div class="console" id="console">
+    <span class="parafuso canto c1" aria-hidden="true"></span>
+    <span class="parafuso canto c2" aria-hidden="true"></span>
+    <span class="parafuso canto c3" aria-hidden="true"></span>
+    <span class="parafuso canto c4" aria-hidden="true"></span>
+
+    <!-- Gabinete de madeira do televisor -->
+    <section class="tv-gabinete" aria-label="Televisor">
+      <div class="moldura-escura">
+        <div class="bisel">
+          <div class="tubo tv-ligada" id="tv">
+            <canvas id="tela" width="160" height="192" role="img"
+                    aria-label="Poeira 82: jogo de corrida em que um buggy do correio cruza o sertão fugindo de uma tempestade de areia."></canvas>
+            <div class="scan" aria-hidden="true"></div>
+            <div class="grille" aria-hidden="true"></div>
+            <div class="vinheta" aria-hidden="true"></div>
+            <div class="brilho" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frente-tv">
+        <div class="placa-marca">
+          <h1 class="marca-titulo">POEIRA <b>82</b></h1>
+          <span class="marca-sub">CORREIO DO SERTÃO</span>
+        </div>
+
+        <div class="grade-alto" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="tv-controles">
+          <div class="knob-wrap">
+            <div class="knob-som" id="knob-som" role="slider" tabindex="0"
+                 aria-label="Volume do som" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
+              <span class="knob-marca" aria-hidden="true"></span>
+            </div>
+            <span class="micro-legenda" data-i18n="som">SOM</span>
+          </div>
+
+          <button class="btn-power" id="btn-power" type="button" aria-pressed="true"
+                  aria-label="Ligar ou desligar a TV">
+            <span class="power-luz" id="led-power" aria-hidden="true"></span>
+            <span class="power-texto">POWER</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mesa de comando de fliperama -->
+    <section class="mesa-comando" aria-label="Alavanca e pedais de mão">
+      <div class="zona-le">
+        <div class="legenda-metal" id="leg-dir" data-i18n="dirLeg">DIREÇÃO</div>
+        <div class="base" id="base" aria-hidden="true">
+          <span class="parafuso s1"></span><span class="parafuso s2"></span>
+          <span class="parafuso s3"></span><span class="parafuso s4"></span>
+          <span class="seta-gate ga"></span><span class="seta-gate gb"></span>
+          <span class="seta-gate gc"></span><span class="seta-gate gd"></span>
+          <span class="sombra-alavanca" id="stick-shadow"></span>
+          <span class="anel-gate"></span>
+          <span class="sanfona" id="sanfona"></span>
+          <span class="haste-grupo" id="alavanca">
+            <span class="haste"></span>
+            <span class="bola"><span class="brilho-bola"></span></span>
+          </span>
+        </div>
+        <div class="legenda-metal mini" id="leg-freio-alavanca" data-i18n="puxeLeg">PUXE = FREIO</div>
+      </div>
+
+      <div class="zona-dir">
+        <div class="fileira-luzes" aria-hidden="true">
+          <span class="lampada ambar" id="led-gas"></span>
+          <span class="lampada vermelha" id="led-storm"></span>
+          <span class="lampada verde" id="led-pause"></span>
+        </div>
+        <div class="cluster-botoes">
+          <button class="btn-freio" id="btn-freio" type="button" aria-label="Freio">
+            <span class="tampa-freio"></span>
+          </button>
+          <button class="botao-gas" id="gas" type="button" aria-label="Acelerar">
+            <span class="tampa-gas"></span>
+          </button>
+        </div>
+        <div class="rotulos-botoes" aria-hidden="true">
+          <span data-i18n="freio">FREIO</span>
+          <span data-i18n="gas">GÁS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banco de chaves do aparelho -->
+    <section class="banco-chaves" aria-label="Funções do aparelho">
+      <div class="chave-item">
+        <button class="botao-pausa" id="btn-pausa" type="button" aria-label="Pausar ou continuar" aria-pressed="false">
+          <span class="pausa-barras" aria-hidden="true"></span>
+        </button>
+        <span class="micro-legenda" data-i18n="pausaCurta">PAUSA</span>
+      </div>
+
+      <div class="chave-item">
+        <button class="toggle-tv" id="btn-tv" type="button" aria-pressed="true" aria-label="Filtro de TV antiga">
+          <span class="rosca" aria-hidden="true"></span>
+          <span class="haste-tv" aria-hidden="true"></span>
+        </button>
+        <span class="micro-legenda" data-i18n="tv">TV</span>
+      </div>
+
+      <div class="chave-item">
+        <button class="rocker" id="btn-idioma" type="button" aria-label="Mudar idioma para inglês">
+          <span class="metade pt" aria-hidden="true">PT</span><span class="metade en" aria-hidden="true">EN</span>
+        </button>
+        <span class="micro-legenda" data-i18n="idiomaLeg">IDIOMA</span>
+      </div>
+    </section>
+  </div>
+
+  <p class="dica" data-i18n="dica">Setas/A-D viram · ↑/Espaço gás · ↓ freio · P pausa · L idioma · T TV</p>
+</main>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

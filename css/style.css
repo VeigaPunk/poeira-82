@@ -1,0 +1,917 @@
+/* Poeira 82 — gabinete de madeira + TV de tubo 4:3 + mesa de fliperama 1982. */
+
+:root {
+  --ink: #16100b;
+  --room-1: #2a1d14;
+  --room-2: #120c08;
+  --wood-1: #8b542c;
+  --wood-2: #6d3e1d;
+  --wood-3: #4f2b12;
+  --wood-hi: #b67a45;
+  --metal-1: #3d3a39;
+  --metal-2: #2b2929;
+  --metal-3: #1e1c1d;
+  --cream: #f0dfb8;
+  --dim: #b9a684;
+  --red: #cf2e1c;
+  --red-hi: #ff7a54;
+  --red-dark: #74160c;
+  --amber: #ffb22e;
+  --accent: #d83c22;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --spill: #f07828;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  color: var(--cream);
+  font-family: var(--mono);
+  background:
+    radial-gradient(90% 55% at 50% 36%, color-mix(in srgb, var(--spill) 16%, transparent) 0%, transparent 70%),
+    radial-gradient(120% 80% at 50% 0%, var(--room-1) 0%, var(--room-2) 78%);
+  transition: background 0.6s ease;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* textura sutil de parede da sala */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 220, 170, 0.018) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 4px);
+}
+
+.palco {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(10px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  gap: 8px;
+}
+
+/* ==================== GABINETE ==================== */
+
+.console {
+  position: relative;
+  width: min(100%, 430px);
+  border-radius: 18px;
+  padding: 11px 11px 10px;
+  background-color: var(--wood-2);
+  background-image:
+    radial-gradient(ellipse 60px 6px at 18% 12%, rgba(30, 12, 2, 0.45), transparent 75%),
+    radial-gradient(ellipse 55px 5px at 18% 12%, transparent 45%, rgba(40, 16, 3, 0.3) 60%, transparent 80%),
+    radial-gradient(ellipse 70px 7px at 84% 88%, rgba(30, 12, 2, 0.42), transparent 75%),
+    radial-gradient(ellipse 110px 14px at 22% 18%, rgba(38, 16, 4, 0.3), transparent 72%),
+    radial-gradient(ellipse 130px 12px at 76% 46%, rgba(38, 16, 4, 0.26), transparent 72%),
+    repeating-linear-gradient(90.5deg, rgba(32, 14, 4, 0.24) 0 1px, transparent 1px 3px, rgba(255, 204, 136, 0.07) 3px 4px, transparent 4px 9px),
+    repeating-linear-gradient(89.4deg, rgba(44, 19, 5, 0.26) 0 2px, transparent 2px 11px, rgba(226, 150, 80, 0.12) 11px 14px, transparent 14px 29px),
+    repeating-linear-gradient(88deg, transparent 0 7px, rgba(35, 15, 3, 0.14) 7px 8px, transparent 8px 21px),
+    linear-gradient(180deg, #966034 0%, var(--wood-1) 26%, var(--wood-2) 68%, var(--wood-3) 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 209, 148, 0.4),
+    inset 0 -4px 5px rgba(22, 9, 2, 0.65),
+    inset 3px 0 4px rgba(255, 195, 125, 0.18),
+    inset -3px 0 5px rgba(22, 9, 2, 0.5),
+    0 22px 44px rgba(0, 0, 0, 0.72),
+    0 4px 0 #2e1708,
+    0 0 64px color-mix(in srgb, var(--spill) 22%, transparent);
+}
+
+.parafuso {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e6e8ec 0%, #8b9096 42%, #3f4247 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.7), inset 0 -1px 1px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.parafuso::after {
+  content: "";
+  position: absolute;
+  left: 1px; right: 1px; top: 3.5px;
+  height: 1.5px;
+  background: rgba(20, 20, 24, 0.85);
+  transform: rotate(32deg);
+}
+.parafuso.c1 { left: 5px; top: 5px; }
+.parafuso.c2 { right: 5px; top: 5px; }
+.parafuso.c3 { left: 5px; bottom: 5px; }
+.parafuso.c4 { right: 5px; bottom: 5px; }
+
+/* ==================== TV DE TUBO ==================== */
+
+.tv-gabinete {
+  border-radius: 13px;
+  padding: 8px 8px 7px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(255, 210, 140, 0.04)),
+    linear-gradient(90deg, #6a3a19, #7d4823 50%, #5c3115);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 205, 140, 0.28),
+    inset 0 -2px 3px rgba(20, 8, 2, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.moldura-escura {
+  border-radius: 13px;
+  padding: 6px;
+  background: linear-gradient(180deg, #2e2b2c 0%, #1c1a1b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.bisel {
+  border-radius: 11px;
+  padding: 9px 10px;
+  background: linear-gradient(145deg, #383437 0%, #211f21 42%, #151314 100%);
+  box-shadow:
+    inset 0 3px 7px rgba(0, 0, 0, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  display: grid;
+  place-items: center;
+}
+
+.tubo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3; /* 160x192 com pixels largos 1.6:1 */
+  border-radius: 10px / 11px;
+  overflow: hidden;
+  background: #08090c;
+  box-shadow:
+    0 0 0 2px #0c0b0d,
+    inset 0 0 18px rgba(0, 0, 0, 0.85);
+}
+
+#tela {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.scan, .grille, .vinheta, .brilho {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.scan {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0 1px,
+    rgba(0, 0, 0, 0) 1px 3px
+  );
+}
+.grille {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 70, 60, 0.045) 0 1px,
+    rgba(90, 255, 120, 0.03) 1px 2px,
+    rgba(80, 130, 255, 0.045) 2px 3px
+  );
+}
+.vinheta {
+  background: radial-gradient(115% 110% at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.58) 100%);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.65);
+}
+.brilho {
+  background:
+    radial-gradient(ellipse 55% 32% at 28% 16%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, transparent 36%);
+}
+
+.tv-ligada .scan { opacity: 1; }
+.tv-ligada .grille { opacity: 1; }
+.tv-ligada .vinheta { opacity: 1; }
+.tv-ligada .brilho { opacity: 1; }
+
+.tv-ligada {
+  box-shadow:
+    0 0 0 2px #0c0b0d,
+    inset 0 0 20px rgba(0, 0, 0, 0.55),
+    0 0 30px color-mix(in srgb, var(--spill) 24%, transparent);
+}
+
+/* faixa frontal do televisor: marca, alto-falante, volume e power */
+
+.frente-tv {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #262324 0%, #1b191a 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 205, 140, 0.14);
+}
+
+.placa-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 3px 7px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #c99a52 0%, #9c6d2c 52%, #b88740 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 238, 190, 0.65);
+  color: #241407;
+}
+
+.marca-titulo {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.marca-titulo b { color: #7e1b0e; }
+
+.marca-sub {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: #3a200b;
+}
+
+.grade-alto {
+  flex: 1 1 auto;
+  min-width: 18px;
+  max-width: 64px;
+  height: 34px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 2px;
+}
+.grade-alto i {
+  display: block;
+  width: 3px;
+  height: 28px;
+  border-radius: 2px;
+  background: #0d0c0d;
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.tv-controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.knob-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.knob-som {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+  background: conic-gradient(from 20deg, #777c83, #d7dce2 18%, #5e6369 36%, #cfd4da 54%, #565b61 74%, #bfc5cc 90%, #777c83);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.65), inset 0 0 0 2px #2a2829;
+  display: grid;
+  place-items: center;
+}
+.knob-som::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #4a474a 0%, #252325 62%, #151415 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.knob-marca {
+  position: absolute;
+  left: 50%;
+  top: 5px;
+  width: 3px;
+  height: 11px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #f4ead2;
+  transform-origin: 50% 17px;
+  box-shadow: 0 0 4px rgba(255, 240, 200, 0.35);
+}
+
+.btn-power {
+  min-width: 48px;
+  min-height: 46px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #3c393b 0%, #232122 100%);
+  box-shadow: 0 3px 0 #0e0d0e, 0 4px 6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--dim);
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn-power:active, .btn-power.desligado { transform: translateY(2px); box-shadow: 0 1px 0 #0e0d0e; }
+.power-texto { font-size: 9px; letter-spacing: 0.08em; font-weight: 700; }
+
+.power-luz {
+  width: 10px;
+  height: 6px;
+  border-radius: 3px;
+  background: #4a130c;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+.power-luz.acessa {
+  background: #ff5a2a;
+  box-shadow: 0 0 8px #ff5a2a, 0 0 2px #ffd0a8;
+}
+
+/* ==================== MESA DE COMANDO ==================== */
+
+.mesa-comando {
+  margin-top: 9px;
+  border-radius: 12px;
+  padding: 9px 12px 8px;
+  background-color: var(--metal-2);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.028) 0 1px, transparent 1px 2px),
+    radial-gradient(120% 90% at 50% 0%, #454141 0%, var(--metal-2) 55%, var(--metal-3) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.5),
+    0 3px 0 #3a1d0b,
+    0 5px 10px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  touch-action: none;
+}
+
+.zona-le {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.legenda-metal {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--cream);
+  text-shadow: 0 -1px 0 #000;
+}
+.zona-le .legenda-metal { position: relative; z-index: 5; }
+.legenda-metal.mini { font-size: 9px; letter-spacing: 0.1em; color: var(--dim); }
+
+/* placa da alavanca */
+
+.base {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin-top: 8px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 42%, #4b484b 0%, #333033 62%, #232123 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.6),
+    0 4px 8px rgba(0, 0, 0, 0.55),
+    0 0 0 2px #191718;
+  touch-action: none;
+  cursor: grab;
+  perspective: 250px;
+}
+.base.segurando { cursor: grabbing; }
+
+.base .parafuso { width: 8px; height: 8px; }
+.base .parafuso::after { top: 3px; }
+.base .s1 { left: 6px; top: 6px; }
+.base .s2 { right: 6px; top: 6px; }
+.base .s3 { left: 6px; bottom: 6px; }
+.base .s4 { right: 6px; bottom: 6px; }
+
+.anel-gate {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 74px; height: 74px;
+  margin: -37px 0 0 -37px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0b0a0c 0%, #141215 68%, #262326 100%);
+  box-shadow:
+    inset 0 5px 10px rgba(0, 0, 0, 0.95),
+    0 0 0 3px #1b191b,
+    0 0 0 4px rgba(255, 255, 255, 0.07);
+}
+
+.seta-gate {
+  position: absolute;
+  width: 0; height: 0;
+  border-style: solid;
+  opacity: 0.45;
+}
+.ga { left: 50%; top: 9px; margin-left: -5px; border-width: 0 5px 6px; border-color: transparent transparent var(--cream) transparent; }
+.gb { left: 50%; bottom: 9px; margin-left: -5px; border-width: 6px 5px 0; border-color: var(--cream) transparent transparent transparent; }
+.gc { left: 9px; top: 50%; margin-top: -5px; border-width: 5px 6px 5px 0; border-color: transparent var(--cream) transparent transparent; }
+.gd { right: 9px; top: 50%; margin-top: -5px; border-width: 5px 0 5px 6px; border-color: transparent transparent transparent var(--cream); }
+
+.sombra-alavanca {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 42px; height: 24px;
+  margin: -2px 0 0 -21px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 72%);
+  will-change: transform;
+}
+
+.sanfona {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 50px; height: 50px;
+  margin: -25px 0 0 -25px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, #2d2a2e 0 3px, #171518 3px 6px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7), inset 0 2px 3px rgba(255, 255, 255, 0.08);
+  will-change: transform;
+}
+
+.haste-grupo {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 0; height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.haste {
+  position: absolute;
+  left: -6px;
+  bottom: -4px;
+  width: 12px;
+  height: 34px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #4b5058 0%, #c8d0da 24%, #ffffff 40%, #8d96a1 64%, #3a3f46 100%);
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.45);
+}
+
+.bola {
+  position: absolute;
+  left: -23px;
+  bottom: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 33% 27%, #6d6873 0%, #2c2932 26%, #141218 62%, #070608 100%);
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.6),
+    inset 0 -4px 7px rgba(0, 0, 0, 0.75),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.14);
+}
+.brilho-bola {
+  position: absolute;
+  left: 10px; top: 8px;
+  width: 11px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 248, 230, 0.78);
+  transform: rotate(-28deg);
+  filter: blur(0.4px);
+}
+
+/* botões GÁS e FREIO */
+
+.zona-dir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.fileira-luzes {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  height: 12px;
+}
+
+.lampada {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #171516;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.lampada.ambar { background: #4a3210; }
+.lampada.vermelha { background: #47140f; }
+.lampada.verde { background: #163a20; }
+
+.lampada.ambar.acessa {
+  background: #ffc23d;
+  box-shadow: 0 0 12px rgba(255, 186, 48, 0.95), 0 0 3px #fff0b8;
+}
+.lampada.vermelha.acessa {
+  background: #ff3b24;
+  box-shadow: 0 0 12px rgba(255, 60, 36, 0.95), 0 0 3px #ffb0a0;
+}
+.lampada.verde.acessa {
+  background: #48e06c;
+  box-shadow: 0 0 10px rgba(72, 224, 108, 0.85);
+}
+
+.cluster-botoes {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.botao-gas {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: none;
+  background: conic-gradient(from 25deg, #8c9299, #f5f7fa 15%, #6c7278 32%, #e8ecef 48%, #5b6066 66%, #d8dde2 82%, #8c9299);
+  box-shadow:
+    0 5px 0 #2c2e32,
+    0 10px 16px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+}
+
+.tampa-gas {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 28%, var(--red-hi) 0%, var(--red) 45%, #9e1e11 82%, #7d170d 100%);
+  box-shadow:
+    inset 0 3px 4px rgba(255, 220, 200, 0.42),
+    inset 0 -6px 9px rgba(80, 10, 4, 0.65),
+    0 6px 0 var(--red-dark),
+    0 8px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 0.05s ease-out, box-shadow 0.05s ease-out;
+}
+
+.botao-gas.fim .tampa-gas {
+  transform: translateY(5px);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 220, 200, 0.3),
+    inset 0 -4px 8px rgba(80, 10, 4, 0.6),
+    0 1px 0 var(--red-dark),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.btn-freio {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: none;
+  background: linear-gradient(180deg, #3b383b 0%, #1d1b1d 100%);
+  box-shadow:
+    0 4px 0 #0d0c0d,
+    0 7px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+}
+
+.tampa-freio {
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #f4b83a 0%, #d18b19 60%, #9c610b 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 244, 200, 0.6),
+    inset 0 -3px 4px rgba(80, 42, 0, 0.55),
+    0 4px 0 #6e4306,
+    0 5px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.05s ease-out, box-shadow 0.05s ease-out;
+}
+
+.btn-freio.fim .tampa-freio {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #6e4306, inset 0 2px 4px rgba(80, 42, 0, 0.45);
+}
+
+.rotulos-botoes {
+  display: flex;
+  justify-content: space-between;
+  width: 176px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cream);
+  text-shadow: 0 -1px 0 #000;
+  padding-left: 2px;
+}
+
+/* ==================== BANCO DE CHAVES ==================== */
+
+.banco-chaves {
+  margin-top: 9px;
+  border-radius: 10px;
+  padding: 7px 12px 6px;
+  background: linear-gradient(180deg, #2c2622 0%, #1e1916 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 210, 150, 0.12), 0 1px 0 rgba(255, 205, 140, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.chave-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.micro-legenda {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+/* pausa (botão quadrado com duas barras) */
+.botao-pausa {
+  width: 48px;
+  height: 46px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #3f3b3e 0%, #242123 100%);
+  box-shadow: 0 4px 0 #0e0c0e, 0 5px 8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: grid;
+  place-items: center;
+}
+.botao-pausa[aria-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0e0c0e, inset 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+.pausa-barras {
+  width: 16px; height: 16px;
+  background: linear-gradient(90deg, var(--cream) 0 5px, transparent 5px 11px, var(--cream) 11px 16px);
+}
+.botao-pausa[aria-pressed="true"] .pausa-barras {
+  background: var(--amber);
+}
+
+/* chave de alavanca metálica (TV) */
+.toggle-tv {
+  position: relative;
+  width: 48px;
+  height: 46px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 50%, #2a2729 0 11px, transparent 12px), linear-gradient(180deg, #555153 0%, #2b292b 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.toggle-tv .rosca {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 22px; height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: conic-gradient(#9aa1aa, #eef2f6, #6c737c, #dfe5ec, #7a828c, #9aa1aa);
+  box-shadow: inset 0 0 0 4px #2b292b, 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+.toggle-tv {
+  overflow: hidden;
+}
+.toggle-tv .haste-tv {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 8px; height: 22px;
+  margin-left: -4px;
+  margin-top: -19px;
+  border-radius: 4px 4px 3px 3px;
+  background: linear-gradient(90deg, #6b7178, #f4f7fa 45%, #8a929b);
+  transform-origin: 50% 19px;
+  transform: rotate(-7deg);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
+  transition: margin-top 0.1s ease, transform 0.1s ease;
+}
+.toggle-tv[aria-pressed="false"] .haste-tv {
+  margin-top: -3px;
+  transform: rotate(-7deg);
+}
+
+/* chave rocker PT/EN */
+.rocker {
+  width: 84px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  background: #151314;
+  box-shadow: 0 3px 0 #0a090a, 0 4px 8px rgba(0, 0, 0, 0.5), 0 0 0 2px #3c383b;
+  font-family: inherit;
+}
+.rocker .metade {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #8f8578;
+  background: linear-gradient(180deg, #3a3638, #262325);
+}
+.rocker .metade.pt.ativa {
+  background: linear-gradient(180deg, #c79b52, #9d7230);
+  color: #1e1105;
+  box-shadow: inset 0 -3px 5px rgba(40, 20, 0, 0.5);
+}
+.rocker .metade.en.ativa {
+  background: linear-gradient(180deg, #c79b52, #9d7230);
+  color: #1e1105;
+  box-shadow: inset 0 3px 5px rgba(40, 20, 0, 0.5);
+}
+.rocker .metade.en { box-shadow: inset 3px 0 4px rgba(0, 0, 0, 0.4); }
+
+/* ==================== DICA E FOCO ==================== */
+
+.dica {
+  margin: 0;
+  max-width: 440px;
+  padding: 0 8px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #d8c6a4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}
+
+@media (max-height: 720px), (pointer: coarse), (max-width: 760px) {
+  .dica { display: none; }
+}
+
+@media (max-height: 650px) {
+  .palco { padding-top: 6px; padding-bottom: 6px; gap: 4px; }
+  .console { padding: 8px 9px; }
+  .tv-gabinete { padding: 6px; }
+  .bisel { padding: 6px 8px; }
+  .base { width: 106px; height: 106px; }
+  .bola { bottom: 8px; }
+  .haste { height: 28px; }
+  .botao-gas { width: 84px; height: 84px; }
+  .tampa-gas { width: 68px; height: 68px; }
+  .btn-freio { width: 56px; height: 56px; }
+  .tampa-freio { width: 42px; height: 42px; }
+  .mesa-comando { margin-top: 6px; padding: 6px 10px; }
+  .banco-chaves { margin-top: 6px; padding: 5px 10px; }
+  .frente-tv { margin-top: 5px; padding: 3px 6px; }
+}
+
+@media (min-width: 600px) {
+  .console { width: 450px; padding: 14px 14px 12px; }
+  .mesa-comando { padding: 12px 18px 10px; }
+}
+
+/* celular pequeno (320–360px): cabe tudo sem vazar para os lados, toque >= 44px */
+@media (max-width: 360px) {
+  .palco { padding-left: 6px; padding-right: 6px; }
+  .console { padding: 8px 8px 8px; border-radius: 14px; }
+  .tv-gabinete { padding: 6px; }
+  .moldura-escura { padding: 4px; }
+  .bisel { padding: 6px 7px; }
+  .frente-tv { gap: 5px; padding: 4px 5px; }
+  .placa-marca { padding: 2px 5px; }
+  .marca-titulo { font-size: 15px; }
+  .marca-sub { font-size: 7px; }
+  .grade-alto { min-width: 8px; max-width: 22px; padding: 2px 1px; }
+  .grade-alto i { width: 2px; height: 22px; }
+  .tv-controles { gap: 6px; }
+
+  .mesa-comando { padding: 7px 8px; gap: 6px; }
+  .base { width: 96px; height: 96px; border-radius: 10px; }
+  .anel-gate { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+  .sanfona { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
+  .haste { height: 26px; width: 10px; left: -5px; }
+  .bola { width: 38px; height: 38px; left: -19px; bottom: 5px; }
+  .brilho-bola { width: 9px; height: 6px; left: 8px; top: 7px; }
+  .sombra-alavanca { width: 34px; height: 20px; margin: -2px 0 0 -17px; }
+  .legenda-metal { font-size: 10px; letter-spacing: 0.1em; }
+  .legenda-metal.mini { font-size: 8px; }
+
+  .botao-gas { width: 78px; height: 78px; }
+  .tampa-gas { width: 62px; height: 62px; }
+  .btn-freio { width: 50px; height: 52px; margin-bottom: 3px; }
+  .tampa-freio { width: 36px; height: 36px; }
+  .cluster-botoes { gap: 7px; }
+  .rotulos-botoes { width: 135px; font-size: 11px; }
+
+  .banco-chaves { padding: 6px 8px; gap: 10px; }
+  .chave-item { flex-direction: column; gap: 2px; }
+  .botao-pausa { width: 44px; height: 44px; }
+  .toggle-tv { width: 44px; height: 44px; }
+  .rocker { width: 80px; height: 44px; }
+  .micro-legenda { font-size: 10px; }
+}
+
+/* celular deitado: TV à esquerda, alavanca e botões à direita, tudo numa tela */
+@media (orientation: landscape) and (max-height: 560px) {
+  .palco { padding: 6px 8px; gap: 4px; }
+  .dica { display: none; }
+  .console {
+    width: min(98vw, 780px);
+    display: grid;
+    grid-template-columns: 1.18fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 9px;
+  }
+  .tv-gabinete { grid-column: 1; grid-row: 1 / span 2; }
+  .mesa-comando {
+    grid-column: 2; grid-row: 1;
+    margin-top: 0;
+    padding: 7px 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .banco-chaves {
+    grid-column: 2; grid-row: 2;
+    margin-top: 0;
+    padding: 5px 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .chave-item { gap: 4px; }
+  .micro-legenda { font-size: 11px; }
+  .legenda-metal.mini { display: none; }
+  .base { width: 96px; height: 96px; }
+  .bola { bottom: 5px; width: 40px; height: 40px; left: -20px; }
+  .haste { height: 26px; }
+  .botao-gas { width: 78px; height: 78px; }
+  .tampa-gas { width: 62px; height: 62px; }
+  .btn-freio { width: 50px; height: 50px; margin-bottom: 2px; }
+  .tampa-freio { width: 38px; height: 38px; }
+  .cluster-botoes { gap: 8px; }
+  .rotulos-botoes { width: 140px; font-size: 11px; }
+  .frente-tv { margin-top: 5px; padding: 3px 5px; }
+  .grade-alto { min-width: 0; }
+  .marca-sub { display: none; }
+  .grade-alto { display: none; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
